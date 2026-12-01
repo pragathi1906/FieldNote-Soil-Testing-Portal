@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Request #{{ sample.id }} | Laboratory | FieldNote{% endblock %}
+{% block content %}
+<section class="content-width narrow-page lab-detail-page">
+  <a class="back-link" href="{{ url_for('lab_dashboard') }}">&#8592; Back to sample queue</a>
+  <div class="page-heading page-heading-narrow"><div><p class="eyebrow">LAB REQUEST #{{ sample.id }}</p><h1>{{ sample.farm_name }}</h1><p>{{ sample.location }} &middot; {{ '%.2f'|format(sample.land_area) }} area units &middot; Planned crop: {{ sample.crop_to_grow }}</p></div><span class="status status-{{ sample.status|lower|replace(' ', '-') }}">{{ sample.status }}</span></div>
+  <div class="sample-summary"><div><span>Farmer</span><strong>{{ sample.farmer_name }}</strong></div><div><span>Email</span><strong>{{ sample.farmer_email }}</strong></div><div><span>Submitted</span><strong>{{ sample.created_at[:10] }}</strong></div><div><span>Farmer notes</span><strong>{{ sample.notes or 'None provided' }}</strong></div></div>
+  <section class="form-sheet lab-status-sheet"><div class="section-bar"><h2>Sample status</h2></div><form method="post" class="inline-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="status">
+    <label class="sr-only" for="sample-status">Sample status</label><select id="sample-status" name="status">{% for status in statuses %}<option value="{{ status }}" {{ 'selected' if sample.status == status else '' }}>{{ status }}</option>{% endfor %}</select>
+    <button class="button button-outline" type="submit">Update status</button>
+  </form></section>
+  <form method="post" class="form-sheet form-stack" data-validate="measurements">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="section-bar"><div><p class="eyebrow">LABORATORY DATA</p><h2>Soil analysis</h2></div><span>Use the laboratory's reported units</span></div>
+    <div class="field-grid field-grid-three">
+      {% for key, label, step, maximum in [('ph', 'pH', '0.01', '14'), ('nitrogen', 'Nitrogen', 'any', ''), ('phosphorus', 'Phosphorus', 'any', ''), ('potassium', 'Potassium', 'any', ''), ('organic_carbon', 'Organic carbon', 'any', ''), ('electrical_conductivity', 'Electrical conductivity', 'any', '')] %}
+      <label>{{ label }}<input type="number" name="{{ key }}" min="0" step="{{ step }}" {{ 'max=' ~ maximum if maximum else '' }} required value="{{ report[key] if report else '' }}"></label>
+      {% endfor %}
+    </div>
+    <div class="recommendation-entry"><p class="eyebrow">LAB-APPROVED RECOMMENDATIONS</p><p class="form-intro">Enter the laboratory's approved guidance. No recommendations are generated automatically.</p>
+      <label>Crop recommendation<textarea name="crop_recommendation" rows="3" required maxlength="3000">{{ report.crop_recommendation if report else '' }}</textarea></label>
+      <label>Fertilizer recommendation<textarea name="fertilizer_recommendation" rows="3" required maxlength="3000">{{ report.fertilizer_recommendation if report else '' }}</textarea></label>
+    </div>
+    <div class="form-actions form-actions-split"><span class="muted">{{ 'Published to farmer' if report and report.published else 'Not yet published' }}</span><div><button class="button button-outline" type="submit" name="action" value="save_report">Save draft</button><button class="button button-green" type="submit" name="action" value="publish_report">Publish report <span aria-hidden="true">&#8594;</span></button></div></div>
+  </form>
+</section>
+{% endblock %}

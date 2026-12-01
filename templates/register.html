@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Farmer registration | FieldNote{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside auth-aside-register">
+    <p class="eyebrow eyebrow-light"><span></span> START WITH YOUR SOIL</p>
+    <h1>Your farm.<br>Your data.</h1>
+    <p>Create a secure farmer account to submit soil testing requests and keep all your reports together.</p>
+    <div class="aside-detail"><span>FARMER ACCOUNTS</span><span>Free to register</span></div>
+  </div>
+  <div class="auth-panel">
+    <p class="eyebrow">FARMER ACCESS</p>
+    <h2>Create account</h2>
+    <p class="form-intro">All fields are required. Use at least 10 characters for your password.</p>
+    <form method="post" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Full name or username<input name="username" type="text" autocomplete="name" required maxlength="40"></label>
+      <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="10"></label>
+      <button class="button button-green button-full" type="submit">Register as farmer <span aria-hidden="true">&#8594;</span></button>
+    </form>
+    <p class="form-switch">Already registered? <a href="{{ url_for('login') }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

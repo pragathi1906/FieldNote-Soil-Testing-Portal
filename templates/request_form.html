@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}New testing request | FieldNote{% endblock %}
+{% block content %}
+<section class="content-width narrow-page">
+  <a class="back-link" href="{{ url_for('farmer_dashboard') }}">&#8592; Back to dashboard</a>
+  <div class="page-heading page-heading-narrow"><div><p class="eyebrow">NEW SAMPLE</p><h1>Land details</h1><p>Provide the information the laboratory needs to identify your sample.</p></div></div>
+  <form method="post" class="form-sheet form-stack" data-validate="request">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div class="field-grid">
+      <label>Farm name<input name="farm_name" required maxlength="160" value="{{ request.form.get('farm_name', '') }}"></label>
+      <label>Location<input name="location" required maxlength="240" placeholder="Village, district or region" value="{{ request.form.get('location', '') }}"></label>
+      <label>Land area<input name="land_area" type="number" min="0.01" step="any" required placeholder="e.g. 2.5" value="{{ request.form.get('land_area', '') }}"><small>Enter the area in your preferred local unit.</small></label>
+      <label>Planned crop<input name="crop_to_grow" required maxlength="160" placeholder="Crop you intend to grow" value="{{ request.form.get('crop_to_grow', '') }}"></label>
+    </div>
+    <label>Additional notes <span class="optional">OPTIONAL</span><textarea name="notes" rows="4" maxlength="1000" placeholder="Sample collection notes or other details">{{ request.form.get('notes', '') }}</textarea></label>
+    <div class="form-actions"><a class="button button-outline" href="{{ url_for('farmer_dashboard') }}">Cancel</a><button class="button button-green" type="submit">Submit request <span aria-hidden="true">&#8594;</span></button></div>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}FieldNote | Soil Testing and Report Access Portal{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div class="hero-content">
+    <p class="eyebrow eyebrow-light"><span></span> SOIL TESTING & REPORT ACCESS</p>
+    <h1>Know your soil.<br><em>Grow with confidence.</em></h1>
+    <p class="hero-copy">Request a laboratory soil test, follow every sample, and access your verified results in one place.</p>
+    <div class="hero-actions">
+      {% if current_user %}
+        <a class="button button-lime" href="{{ url_for('dashboard') }}">Open your dashboard <span aria-hidden="true">&#8594;</span></a>
+      {% else %}
+        <a class="button button-lime" href="{{ url_for('register') }}">Create farmer account <span aria-hidden="true">&#8594;</span></a>
+        <a class="button button-quiet-light" href="{{ url_for('farmer_login') }}">Farmer Login</a>
+      {% endif %}
+    </div>
+    <p class="hero-note">Results and recommendations are provided by laboratory staff.</p>
+  </div>
+  <div class="hero-caption"><span>01 / FIELD TO LAB</span><span>Better decisions begin beneath the surface.</span></div>
+</section>
+<section class="portal-access content-width">
+  <div class="portal-access-heading"><div><p class="eyebrow">FIELDNOTE WORKSPACES</p><h2>Choose your sign-in</h2></div><a href="{{ url_for('register') }}">New farmer? Register here <span aria-hidden="true">&#8594;</span></a></div>
+  <div class="access-grid">
+    <a class="access-card access-farmer" href="{{ url_for('farmer_login') }}"><span class="access-mark" aria-hidden="true">F</span><span class="access-type">FARMER PORTAL</span><strong>Farmer Login</strong><span class="access-description">Track samples and view published soil reports.</span><span class="access-arrow" aria-hidden="true">&#8594;</span></a>
+    <a class="access-card access-lab" href="{{ url_for('lab_login') }}"><span class="access-mark" aria-hidden="true">L</span><span class="access-type">LABORATORY</span><strong>Laboratory Staff Login</strong><span class="access-description">Process samples and publish verified results.</span><span class="access-arrow" aria-hidden="true">&#8594;</span></a>
+    <a class="access-card access-admin" href="{{ url_for('admin_login') }}"><span class="access-mark" aria-hidden="true">A</span><span class="access-type">ADMINISTRATION</span><strong>Admin Login</strong><span class="access-description">Manage user access and monitor portal activity.</span><span class="access-arrow" aria-hidden="true">&#8594;</span></a>
+  </div>
+</section>
+<section class="home-intro content-width">
+  <div class="intro-heading">
+    <p class="eyebrow">ONE CLEAR PROCESS</p>
+    <h2>From sample request<br>to published report.</h2>
+  </div>
+  <div class="process-list">
+    <article class="process-item"><span class="process-number">01</span><div><h3>Tell us about your land</h3><p>Share your farm location, area, and the crop you plan to grow.</p></div></article>
+    <article class="process-item"><span class="process-number">02</span><div><h3>Follow the sample</h3><p>See when your sample is received, being tested, and ready.</p></div></article>
+    <article class="process-item"><span class="process-number">03</span><div><h3>Review verified results</h3><p>Print the report and view recommendations entered by laboratory staff.</p></div></article>
+  </div>
+</section>
+<section class="trust-band">
+  <div class="trust-inner"><span class="trust-icon" aria-hidden="true">+</span><p><strong>No guesswork.</strong> Fertilizer and crop recommendations appear only after laboratory staff enter and publish them.</p><a href="{{ url_for('lab_login') }}">Laboratory Staff Login <span aria-hidden="true">&#8594;</span></a></div>
+</section>
+{% endblock %}

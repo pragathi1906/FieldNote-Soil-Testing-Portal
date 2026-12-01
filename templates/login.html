@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ login_label }} | FieldNote{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside auth-aside-{{ expected_role or 'account' }}">
+    <p class="eyebrow eyebrow-light"><span></span> FIELDNOTE PORTAL</p>
+    <h1>{{ login_label }}<br>at FieldNote.</h1>
+    <p>{% if expected_role == 'farmer' %}Access your farm requests, sample progress, and published reports.{% elif expected_role == 'lab' %}Review the sample queue, record results, and publish verified reports.{% elif expected_role == 'admin' %}Manage portal accounts and monitor soil testing activity.{% else %}Sign in to open your secure, role-specific FieldNote workspace.{% endif %}</p>
+    <div class="aside-detail"><span>PRIVATE & SECURE</span><span>Role checked at sign-in</span></div>
+  </div>
+  <div class="auth-panel">
+    <p class="eyebrow">{{ login_label|upper }}</p>
+    <h2>Sign in</h2>
+    <p class="form-intro">Use the username and password for your {{ 'farmer' if expected_role == 'farmer' else 'laboratory staff' if expected_role == 'lab' else 'admin' if expected_role == 'admin' else 'FieldNote' }} account.</p>
+    <form method="post" action="{{ url_for(login_endpoint) }}" class="form-stack">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <label>Username<input name="username" type="text" autocomplete="username" required maxlength="40" autofocus></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button button-green button-full" type="submit">{{ login_label }} <span aria-hidden="true">&#8594;</span></button>
+    </form>
+    {% if registration_enabled %}<p class="form-switch">New farmer? <a href="{{ url_for('register') }}">Create an account</a></p>{% endif %}
+    <div class="role-switch-links" aria-label="Other sign-in pages"><a href="{{ url_for('farmer_login') }}">Farmer</a><a href="{{ url_for('lab_login') }}">Laboratory staff</a><a href="{{ url_for('admin_login') }}">Admin</a></div>
+  </div>
+</section>
+{% endblock %}

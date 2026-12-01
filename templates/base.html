@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#174a35">
+  <title>{% block title %}Soil Testing and Report Access Portal{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Soil Portal home">
+      <span class="brand-mark" aria-hidden="true">S</span>
+      <span class="brand-name">Field<span>Note</span><small>SOIL TESTING PORTAL</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{{ url_for('home') }}">Home</a>
+      {% if current_user %}
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <span class="nav-user">{{ current_user.username }} <span class="role-label">{{ current_user.role }}</span></span>
+        <form action="{{ url_for('logout') }}" method="post" class="nav-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="nav-signout" type="submit">Sign out</button>
+        </form>
+      {% else %}
+        <a class="nav-login nav-login-farmer" href="{{ url_for('farmer_login') }}">Farmer Login</a>
+        <a class="nav-login nav-login-lab" href="{{ url_for('lab_login') }}">Laboratory Staff Login</a>
+        <a class="nav-login nav-login-admin" href="{{ url_for('admin_login') }}">Admin Login</a>
+        <a class="nav-join" href="{{ url_for('register') }}">Farmer registration</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack" role="status" aria-live="polite">
+          {% for category, message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="{{ url_for('home') }}">FieldNote <span>Soil Testing Portal</span></a>
+      <p>Reliable soil data. Clear, laboratory-approved guidance.</p>
+      <span class="footer-mark">GROW WITH GOOD DATA</span>
+    </div>
+  </footer>
+</body>
+</html>

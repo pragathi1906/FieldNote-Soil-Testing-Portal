@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Soil report | FieldNote{% endblock %}
+{% block content %}
+<section class="content-width report-page">
+  <div class="report-toolbar"><a class="back-link" href="{{ url_for('farmer_dashboard') }}">&#8592; Back to dashboard</a><button type="button" class="button button-outline print-button" data-print>Print report</button></div>
+  <article class="report-document">
+    <header class="report-header"><div><p class="eyebrow">LABORATORY SOIL ANALYSIS</p><h1>Soil testing report</h1></div><div class="report-stamp"><span>FIELDNOTE</span><strong>VERIFIED</strong></div></header>
+    <div class="report-meta"><div><span>Farm</span><strong>{{ report.farm_name }}</strong></div><div><span>Location</span><strong>{{ report.location }}</strong></div><div><span>Planned crop</span><strong>{{ report.crop_to_grow }}</strong></div><div><span>Land area</span><strong>{{ '%.2f'|format(report.land_area) }} area units</strong></div><div><span>Request date</span><strong>{{ report.request_date[:10] }}</strong></div><div><span>Published</span><strong>{{ report.published_at[:10] if report.published_at else '—' }}</strong></div></div>
+    <div class="report-section-title"><div><p class="eyebrow">TEST RESULTS</p><h2>Measured soil properties</h2></div><span>As entered by laboratory staff</span></div>
+    <div class="result-grid">
+      <div class="result-cell"><span>pH</span><strong>{{ '%.2f'|format(report.ph) }}</strong></div>
+      <div class="result-cell"><span>Nitrogen</span><strong>{{ '%.2f'|format(report.nitrogen) }}</strong><small>Lab-reported units</small></div>
+      <div class="result-cell"><span>Phosphorus</span><strong>{{ '%.2f'|format(report.phosphorus) }}</strong><small>Lab-reported units</small></div>
+      <div class="result-cell"><span>Potassium</span><strong>{{ '%.2f'|format(report.potassium) }}</strong><small>Lab-reported units</small></div>
+      <div class="result-cell"><span>Organic carbon</span><strong>{{ '%.2f'|format(report.organic_carbon) }}</strong><small>Lab-reported units</small></div>
+      <div class="result-cell"><span>Electrical conductivity</span><strong>{{ '%.2f'|format(report.electrical_conductivity) }}</strong><small>Lab-reported units</small></div>
+    </div>
+    <section class="recommendation-section"><p class="eyebrow">LAB-APPROVED GUIDANCE</p><h2>Recommendations</h2><div class="recommendation-grid"><div><h3>Crop recommendation</h3><p>{{ report.crop_recommendation }}</p></div><div><h3>Fertilizer recommendation</h3><p>{{ report.fertilizer_recommendation }}</p></div></div></section>
+    <footer class="report-footnote"><span>Report ID #{{ report.id }} &middot; Request #{{ report.request_id }}</span><span>Recommendations are provided by laboratory staff.</span></footer>
+  </article>
+</section>
+{% endblock %}

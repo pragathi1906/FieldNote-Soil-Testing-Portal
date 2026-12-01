@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard | FieldNote{% endblock %}
+{% block content %}
+<section class="page-heading content-width">
+  <div><p class="eyebrow">PORTAL ADMINISTRATION</p><h1>Overview</h1><p>Manage portal access and monitor soil testing activity.</p></div>
+  <span class="admin-indicator"><span></span> ADMIN ACCESS</span>
+</section>
+<section class="content-width stats-grid" aria-label="Portal statistics">
+  <article class="stat-item"><span>Registered farmers</span><strong>{{ stats.farmers }}</strong><small>All farmer accounts</small></article>
+  <article class="stat-item"><span>Laboratory staff</span><strong>{{ stats.lab_staff }}</strong><small>All lab accounts</small></article>
+  <article class="stat-item"><span>Testing requests</span><strong>{{ stats.requests }}</strong><small>All sample requests</small></article>
+  <article class="stat-item stat-item-accent"><span>Published reports</span><strong>{{ stats.published_reports }}</strong><small>Available to farmers</small></article>
+</section>
+<section class="content-width admin-section">
+  <div class="section-bar"><div><p class="eyebrow">ACCESS CONTROL</p><h2>Farmers & laboratory staff</h2></div><span>Disable access without deleting records</span></div>
+  <form method="post" action="{{ url_for('create_lab_staff') }}" class="staff-create-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Staff username<input name="username" required maxlength="40"></label>
+    <label>Work email<input type="email" name="email" required maxlength="254"></label>
+    <label>Temporary password<input type="password" name="password" required minlength="12" autocomplete="new-password"></label>
+    <button class="button button-green" type="submit">Add lab account <span aria-hidden="true">+</span></button>
+  </form>
+  <div class="table-wrap"><table><thead><tr><th>Account</th><th>Email</th><th>Role</th><th>Created</th><th>Access</th></tr></thead><tbody>
+  {% for user in users %}<tr><td><strong>{{ user.username }}</strong></td><td>{{ user.email }}</td><td><span class="role-pill">{{ user.role }}</span></td><td>{{ user.created_at[:10] }}</td><td><form method="post" action="{{ url_for('toggle_user', user_id=user.id) }}" data-confirm="Change this account's access?">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="table-action {{ 'action-disabled' if user.is_active else '' }}" type="submit">{{ 'Disable' if user.is_active else 'Enable' }}</button>
+  </form></td></tr>{% else %}<tr><td colspan="5" class="muted">No farmer or laboratory accounts yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<section class="content-width admin-section admin-requests">
+  <div class="section-bar"><div><p class="eyebrow">OPERATIONS</p><h2>Testing requests & reports</h2></div><span>{{ requests|length }} requests</span></div>
+  <div class="table-wrap"><table><thead><tr><th>Request / farm</th><th>Farmer</th><th>Current status</th><th>Report</th><th>Update status</th></tr></thead><tbody>
+  {% for item in requests %}<tr><td><strong>#{{ item.id }} &middot; {{ item.farm_name }}</strong><small>{{ item.location }}</small></td><td>{{ item.farmer_name }}</td><td><span class="status status-{{ item.status|lower|replace(' ', '-') }}">{{ item.status }}</span></td><td>{{ 'Published' if item.published else 'Pending' }}</td><td><form class="admin-status-form" method="post" action="{{ url_for('admin_update_status', request_id=item.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><select name="status" aria-label="Status for request {{ item.id }}">{% for status in statuses %}<option value="{{ status }}" {{ 'selected' if item.status == status else '' }}>{{ status }}</option>{% endfor %}</select><button class="table-action" type="submit">Save</button>
+  </form></td></tr>{% else %}<tr><td colspan="5" class="muted">No testing requests to monitor.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+{% endblock %}
